@@ -43,7 +43,7 @@ const Arraynav = [
                 ))
             }
         </ul>
-        <button id="darkModeToggle" class="transition-colors">
+        <button id="darkModeToggle" type="button" aria-label="Modo oscuro" aria-pressed="true" class="transition-colors">
             <Moon />
             <Sun />
         </button>
@@ -93,8 +93,18 @@ const Arraynav = [
         );
 
         if (darkModeToggle) {
+            const root = document.documentElement;
+            darkModeToggle.setAttribute("aria-pressed", String(root.classList.contains("dark")));
+
             darkModeToggle.addEventListener("click", function () {
-                document.body.classList.toggle("dark");
+                const isDark = root.classList.toggle("dark");
+                darkModeToggle.setAttribute("aria-pressed", String(isDark));
+
+                try {
+                    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+                } catch {
+                    // The selected theme still applies to the current page.
+                }
             });
         }
 

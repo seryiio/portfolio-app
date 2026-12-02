@@ -1,0 +1,12 @@
+---
+interface Props {
+  initials: string;
+}
+
+const { initials } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32">
+  <rect class="fill-violet-100 stroke-violet-300 dark:fill-violet-400/20 dark:stroke-violet-400/40" x="2" y="2" width="28" height="28" rx="6" />
+  <text class="fill-violet-800 dark:fill-violet-200" x="16" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800">{initials}</text>
+</svg>

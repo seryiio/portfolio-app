@@ -9,11 +9,17 @@ import Download from "../icons/Download.astro";
 import LinkedIn from "../icons/linkedin.astro";
 import Github from "../icons/github.astro";
 import Mail from "../icons/mail.astro";
+import Database from "../icons/Database.astro";
+import Settings from "../icons/Settings.astro";
+import Sap from "../icons/Sap.astro";
+import Code from "../icons/Code.astro";
+import Award from "../icons/Award.astro";
+import Upc from "../icons/Upc.astro";
 
 const presentation = "Hola 👋 soy";
 const name: string = "Sergio Huamán";
 const skillsDescription: string =
-  "Desarrollador Fullstack, apasionado por las nuevas tecnologías";
+  "Datos, BI, automatización y desarrollo web";
 
 const available = "Disponible a trabajar";
 const unavailable = "Actualmente trabajando";
@@ -23,20 +29,40 @@ const titleContent2 = "Sobre Mí";
 const descriptionAboutMeContent2 =
   "Profesional con experiencia en proyectos de transformación digital, especializado en el modelado y mejora de procesos, análisis de datos y desarrollo de indicadores (KPIs). He contribuido al diseño e implementación de estructuras de datos como parte de iniciativas para optimizar la gestión de la información. Asimismo, desarrollo aplicaciones web enfocadas en la eficiencia operativa y la optimización de procesos empresariales.";
 
+const aboutMeTags = [
+  { label: "Análisis de datos", icon: Database },
+  { label: "Automatización", icon: Settings },
+  { label: "SAP", icon: Sap },
+  { label: "Desarrollo Web", icon: Code },
+];
+
 const titleContent3 = "Educación";
 
 const educationUniversitary = "Ingeniero de Sistemas de Información";
-const institutionUniversitary = "Universidad Peruana de Ciencias Aplicadas";
-const state = "2018 - 2024 (Quinto Superior)";
+const institutionUniversitary = "Universidad Peruana de Ciencias Aplicadas (UPC)";
+const educationPeriod = "2018 – 2024";
+const educationDistinction = "Quinto Superior";
 
-const titleComplementary = "Complementario";
+const titleComplementary = "Formación complementaria";
 
 const listEducationComplementarys = [
   {
-    name: "Programa especializado en UI / UX Design",
+    name: "Business Process Modelling (with BPMN notation)",
+    institution: "Udemy",
+    year: "2026",
+    link: "https://www.coursera.org/account/accomplishments/certificate/FT88MGLR2OMS",
+  },
+  {
+    name: "IPA Automatización de Procesos Inteligente con Python",
+    institution: "Udemy",
+    year: "2026",
+    link: "https://www.coursera.org/account/accomplishments/certificate/FT88MGLR2OMS",
+  },
+  {
+    name: "Excel Skills for Business: Advanced",
     institution: "Coursera",
-    year: "2021",
-    link: "https://www.coursera.org/account/accomplishments/certificate/AMZXYMCGKX9B",
+    year: "2023",
+    link: "https://www.coursera.org/account/accomplishments/verify/TVNTBEHXZ2U7",
   },
   {
     name: "Google Analytics",
@@ -57,11 +83,11 @@ const listEducationComplementarys = [
     link: "https://www.scrumstudy.com/certification/verify?type=SFC&number=956713",
   },
   {
-    name: "Excel Skills for Business: Advanced",
+    name: "Programa especializado en UI / UX Design",
     institution: "Coursera",
-    year: "2023",
-    link: "https://www.coursera.org/account/accomplishments/verify/TVNTBEHXZ2U7",
-  },
+    year: "2021",
+    link: "https://www.coursera.org/account/accomplishments/certificate/AMZXYMCGKX9B",
+  }
 ];
 
 const titleContent4 = "Tecnologías";
@@ -69,7 +95,10 @@ const titleContent4 = "Tecnologías";
 const titleContent5 = "Mis Proyectos";
 ---
 
-<Layout title="Sergio Nicolas Huamán Cheng.">
+<Layout
+  title="Sergio Nicolas Huamán Cheng | Portafolio Waynas"
+  description="Portafolio de Sergio Nicolas Huamán Cheng. Proyectos de datos, BI, automatización y desarrollo web."
+>
   <main
     class="lg:container mt-0 mx-auto text-secondary dark:text-secondaryDark"
   >
@@ -179,48 +208,70 @@ const titleContent5 = "Mis Proyectos";
             <span class="text-secondary2 dark:text-secondary2Dark">.</span>
           </h1>
           <p>{descriptionAboutMeContent2}</p>
+          <ul class="flex flex-wrap gap-3">
+            {
+              aboutMeTags.map(({ label, icon: Icon }) => (
+                <li class="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-secondary2Dark/25 dark:bg-secondary2Dark/10 dark:text-secondaryDark dark:shadow-none">
+                  <span class="flex shrink-0 text-cyan-700 dark:text-secondary2Dark">
+                    <Icon />
+                  </span>
+                  {label}
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </div>
     </section>
-    <section>
+    <section aria-labelledby="education-heading">
       <div
-        class="grid grid-cols-1 gap-y-8 place-items-center pt-4 pb-4 px-4 lg:px-24"
+        class="grid gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10 lg:px-24"
       >
-        <h1>
-          {titleContent3}
-          <span class="text-secondary2 dark:text-secondary2Dark">.</span>
-        </h1>
-        <div>
-          <ul class="list-disc">
-            <li>
-              <h2 class="font-bold">{educationUniversitary}</h2>
-              <p class="italic">{institutionUniversitary}</p>
-              <p class="italic">{state}</p>
-            </li>
-          </ul>
+        <div class="grid content-start gap-5">
+          <h1 id="education-heading">
+            {titleContent3}
+            <span class="text-secondary2 dark:text-secondary2Dark">.</span>
+          </h1>
+          <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm dark:border-cyan-900/70 dark:bg-gradient-to-br dark:from-[#10262c] dark:to-[#101b20] dark:shadow-none sm:p-5">
+            <Upc />
+            <div class="grid gap-1">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
+                  {educationUniversitary}
+                </h3>
+                <p class="whitespace-nowrap text-sm tabular-nums text-slate-600 dark:text-slate-300">
+                  {educationPeriod}
+                </p>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">{institutionUniversitary}</p>
+              <p class="text-sm font-semibold text-cyan-700 dark:text-secondary2Dark">{educationDistinction}</p>
+            </div>
+          </div>
         </div>
-        <div class="grid gap-2">
-          <h2>{titleComplementary}</h2>
-          <ul class="grid gap-4 list-disc">
+        <div class="grid content-start gap-3 border-t border-neutral-200 pt-5 dark:border-cyan-900/70 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-1">
+          <h3 class="text-lg font-bold">{titleComplementary}</h3>
+          <ul class="grid gap-2.5">
             {
-              listEducationComplementarys.map((e) => {
-                return (
-                  <li>
+              listEducationComplementarys.map(({ name, institution, year, link }) => (
+                <li class="flex items-start gap-3 text-sm">
+                  <span class="mt-0.5 flex shrink-0 text-cyan-700 dark:text-secondary2Dark">
+                    <Award />
+                  </span>
+                  <div>
                     <a
-                      href={e.link}
-                      class="text-secondary2 dark:text-secondary2Dark underline underline-offset-1"
+                      href={link}
+                      class="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-cyan-700 dark:text-slate-100 dark:decoration-slate-500 dark:hover:text-secondary2Dark"
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      {e.name}
+                      {name}
                     </a>
-                    <div class="flex gap-x-2">
-                      <p class="italic">{e.institution}</p>
-                      <p>|</p>
-                      <p class="italic">{e.year}</p>
-                    </div>
-                  </li>
-                );
-              })
+                    <span class="font-normal text-slate-600 dark:text-slate-300">
+                      { " — " }{institution}{ " · " }<time datetime={year}>{year}</time>
+                    </span>
+                  </div>
+                </li>
+              ))
             }
           </ul>
         </div>

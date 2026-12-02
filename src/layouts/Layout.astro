@@ -3,24 +3,33 @@ import "@fontsource-variable/onest";
 
 interface Props {
 	title: string;
+	description: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es" class="dark">
 	<head>
 		<meta charset="UTF-8" />
+		<script is:inline>
+			try {
+				if (localStorage.getItem("portfolio-theme") === "light") {
+					document.documentElement.classList.remove("dark");
+				}
+			} catch {
+				// Keep the default theme when storage is unavailable.
+			}
+		</script>
 		<base href="/" />
 		<meta
 			name="google-site-verification"
 			content="dq4gHUMM6JU-crfEZXMew3iH8-SvB18Tp_WfDHOvNHI"
 		/>
-		<meta
-			name="description"
-			content="Portfolio developer fullstack, Sergio Huaman"
-		/>
+		<meta name="description" content={description} />
+		{canonical && <link rel="canonical" href={canonical.href} />}
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
